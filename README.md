@@ -6,7 +6,7 @@ A visual-only design for **Red Eclipse 2.0.0**. It uses the game's native interf
 
 1. Download the Linux package from the GitHub Actions run and unpack it.
 2. Find your active game home directory in Red Eclipse's startup console (often `~/.redeclipse` or a subdirectory).
-3. Run `./install.sh /path/to/your/game/home`. This copies one file and does not edit existing settings. It refuses to overwrite an existing file.
+3. Run `bash install.sh /path/to/your/game/home`. This copies one file and does not edit existing settings. It refuses to overwrite an existing file.
 4. In Red Eclipse's console, enter `/exec re-menu-design.cfg` and then `/re_menu_design_open`. To use F9 for this session, enter `/bind F9 [re_menu_design_open]`. This replaces any existing F9 binding; check `/getbind F9` first. Escape closes the menu.
 
 For automatic loading in future sessions, add `exec "re-menu-design.cfg"` and `bind F9 [re_menu_design_open]` to your active home directory's `autoexec.cfg`, after backing it up.
