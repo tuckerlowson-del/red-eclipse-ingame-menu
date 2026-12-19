@@ -1,0 +1,26 @@
+name: Linux menu package
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check files and installer
+        run: |
+          bash -n install.sh
+          test -s menu.cfg
+          mkdir -p /tmp/red-eclipse-home
+          bash install.sh /tmp/red-eclipse-home
+          cmp menu.cfg /tmp/red-eclipse-home/re-menu-design.cfg
+          if bash install.sh /tmp/red-eclipse-home; then exit 1; fi
+      - name: Package Linux menu
+        run: zip -9 red-eclipse-menu-linux.zip menu.cfg install.sh README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-eclipse-menu-linux
+          path: red-eclipse-menu-linux.zip
+          if-no-files-found: error
